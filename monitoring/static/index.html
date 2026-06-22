@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Web Intelligence Platform</title>
+    <!-- Modern Premium Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js for beautiful graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+</head>
+<body>
+    <div class="glass-bg-glow"></div>
+    
+    <header class="app-header">
+        <div class="header-logo">
+            <span class="logo-pulse"></span>
+            <h1>Web Intelligence Crawler</h1>
+        </div>
+        <div class="header-status">
+            <span id="global-status-badge" class="badge badge-inactive">Idle</span>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- Panel 1: Controls -->
+        <section class="glass-card panel-controls">
+            <h2>Crawl Configuration</h2>
+            <form id="crawl-form">
+                <div class="form-group">
+                    <label for="seeds">Seed URLs (one per line)</label>
+                    <textarea id="seeds" placeholder="https://quotes.toscrape.com&#10;https://example.com" required rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="job-name">Job Name</label>
+                        <input type="text" id="job-name" value="Discovery Crawl">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="max-depth">Max Depth</label>
+                        <input type="number" id="max-depth" value="2" min="0" max="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="max-pages">Max Pages</label>
+                        <input type="number" id="max-pages" value="50" min="1" max="1000">
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button type="submit" id="btn-start" class="btn btn-primary">Launch Crawler</button>
+                    <button type="button" id="btn-stop" class="btn btn-danger" disabled>Halt Crawl</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Panel 2: Live Statistics -->
+        <section class="glass-card panel-stats">
+            <h2>Real-Time Metrics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-crawled">0</div>
+                    <div class="stat-label">Pages Crawled</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-queue">0</div>
+                    <div class="stat-label">URLs in Queue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-workers">0</div>
+                    <div class="stat-label">Active Workers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-success-rate">100%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="metrics-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- Panel 3: Live Log Stream -->
+        <section class="glass-card panel-logs">
+            <div class="panel-header">
+                <h2>Crawl Stream</h2>
+                <button id="btn-clear-logs" class="btn-text">Clear</button>
+            </div>
+            <div class="terminal-log" id="log-terminal">
+                <div class="log-line log-info"><span class="log-time">[System]</span> Welcome to Distributed Web Intelligence Platform. Waiting for seed URLs...</div>
+            </div>
+        </section>
+
+        <!-- Panel 4: RAG QA Chatbot -->
+        <section class="glass-card panel-chatbot">
+            <h2>AI Web Intelligence Chatbot</h2>
+            <div class="chat-viewport" id="chat-viewport">
+                <div class="chat-message bot-message">
+                    <div class="message-content">
+                        Hello! Once websites are crawled, ask me anything about their content. I will retrieve the context and formulate a precise summary.
+                    </div>
+                </div>
+            </div>
+            <form id="chat-form" class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Ask about the crawled pages..." autocomplete="off">
+                <button type="submit" class="btn btn-primary btn-icon">Ask RAG</button>
+            </form>
+        </section>
+
+        <!-- Panel 5: Crawl Results & Search -->
+        <section class="glass-card panel-results">
+            <div class="results-header">
+                <h2>Crawled Knowledge Base</h2>
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search crawled pages...">
+                </div>
+            </div>
+            <div class="results-table-container">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>URL</th>
+                            <th>Page Title</th>
+                            <th>Description</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-tbody">
+                        <tr>
+                            <td colspan="4" class="table-empty">No crawled pages in the database yet. Start a crawl to populate data.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Distributed Web Crawler powered by Python, FastAPI, Redis, and Gemini</p>
+    </footer>
+
+    <script src="/static/js/app.js?v=2"></script>
+</body>
+</html>
